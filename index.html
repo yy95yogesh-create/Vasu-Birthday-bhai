@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vasu Bhai Jee Birthday 🎉</title>
+<style>
+:root{
+  --bg:#070707; --panel:#101010; --panel2:#151515;
+  --gold:#ff9d00; --gold2:#ffd166; --cream:#fff8eb;
+  --muted:#d8d2c9; --line:rgba(255,157,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--cream);
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,157,0,.18),transparent 27%),
+    radial-gradient(circle at 88% 92%,rgba(255,209,102,.09),transparent 30%),
+    #050505;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.app{width:min(100%,650px);height:100vh;margin:auto;position:relative}
+.dots{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:9px;z-index:50
+}
+.dot{width:12px;height:12px;border-radius:50%;background:#4d4d4d;transition:.3s}
+.dot.active{background:var(--gold);box-shadow:0 0 18px rgba(255,157,0,.8);transform:scale(1.12)}
+
+.screen{
+  position:absolute;inset:0;padding:48px 16px 20px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateX(35px);
+  transition:opacity .45s ease,transform .45s ease,visibility .45s
+}
+.screen.active{opacity:1;visibility:visible;transform:none}
+
+.card{
+  width:100%;max-height:91vh;overflow:auto;
+  padding:34px 26px 30px;text-align:center;
+  border:1px solid var(--line);border-radius:30px;
+  background:
+    linear-gradient(145deg,rgba(23,23,23,.98),rgba(8,8,8,.98));
+  box-shadow:0 25px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.04);
+  scrollbar-width:none;
+}
+.card::-webkit-scrollbar{display:none}
+
+.card:after{
+  content:"";display:block;width:70px;height:3px;margin:28px auto 0;
+  border-radius:10px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.7
+}
+.eyebrow{
+  display:inline-block;padding:7px 13px;border:1px solid rgba(255,157,0,.3);
+  border-radius:999px;color:var(--gold2);font-size:11px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase
+}
+.emoji{font-size:45px;line-height:1;margin:4px 0 14px}
+h1,h2{margin:0;font-weight:900;letter-spacing:-1.5px}
+h1{font-size:clamp(42px,10vw,61px);line-height:.99}
+h2{font-size:clamp(31px,7.5vw,45px);line-height:1.03}
+.gold{color:var(--gold)}
+p{font-size:18px;line-height:1.65;color:var(--muted);margin:22px 0}
+p b{color:var(--cream)}
+.btn{
+  display:inline-block;border:0;background:none;color:var(--gold);
+  font-weight:900;font-size:22px;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:2px;
+  text-underline-offset:8px;margin-top:12px
+}
+.btn:hover{color:var(--gold2)}
+
+.photo-frame{
+  width:100%;margin:25px auto 20px;padding:7px;
+  border-radius:24px;background:linear-gradient(135deg,#9b6710,#ffcf70,#6f4509);
+  box-shadow:0 18px 50px rgba(0,0,0,.5)
+}
+.photo{
+  display:block;width:100%;height:auto;aspect-ratio:4/3;
+  object-fit:cover;object-position:center;
+  border-radius:18px;background:#111
+}
+.small-note{font-size:13px;color:#8e8880}
+
+.quote{
+  margin:28px 0;padding:25px 24px;text-align:left;
+  border-left:4px solid var(--gold);border-radius:0 18px 18px 0;
+  background:linear-gradient(90deg,rgba(255,157,0,.08),transparent);
+  color:var(--muted);font-size:21px;line-height:1.65
+}
+
+.friend-points{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.pill{
+  padding:9px 13px;border:1px solid rgba(255,157,0,.25);
+  border-radius:999px;color:#e7dfd3;font-size:13px;background:#121212
+}
+
+.challenge{
+  height:340px;position:relative;margin:5px 0 8px;
+  border-radius:22px;border:1px dashed rgba(255,157,0,.2);
+  background:radial-gradient(circle at 50% 45%,rgba(255,157,0,.07),transparent 50%)
+}
+.moving{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+
+.final-glow{
+  width:110px;height:110px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;font-size:52px;
+  background:radial-gradient(circle,rgba(255,157,0,.2),transparent 68%);
+}
+.signature{
+  margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+  color:#9e968c;font-size:13px;letter-spacing:1px;text-transform:uppercase
+}
+
+@media(max-width:430px){
+  .screen{padding:45px 13px 16px}
+  .card{padding:29px 20px 25px;border-radius:27px;max-height:92vh}
+  .photo-frame{margin-top:22px}
+  p{font-size:17.5px}
+  .quote{font-size:19px;padding:23px 20px}
+  .challenge{height:300px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="dots">
+    <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+
+  <section class="screen active" id="s1">
+    <div class="card">
+      <div class="eyebrow">A birthday made for a legend</div>
+      <div class="emoji">🎂 👑</div>
+      <h1>HAPPY<br>BIRTHDAY,<br><span class="gold">VASU!</span></h1>
+      <p><b>Your energy and smile enlighten every company you are part of.</b></p>
+
+      <div class="photo-frame">
+        <img class="photo" src="vasu.jpg" alt="Vasu">
+      </div>
+
+      <p>Keep being the same fun, positive guy you are. 🍻</p>
+      <button class="btn" onclick="next(2); playBirthdaySong()">There's more →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="card">
+      <div class="eyebrow">The kind of friend everyone needs</div>
+      <div class="emoji">🤝 🛡️</div>
+      <h2>A GENUINE <span class="gold">GOOD<br>FRIEND</span></h2>
+
+      <div class="quote">
+        Always there to help when someone needs you — and known as the kind of friend who will
+        <span class="gold">defend you behind your back</span> as well.
+      </div>
+
+      <div class="friend-points">
+        <span class="pill">LOYAL</span><span class="pill">DEPENDABLE</span><span class="pill">ALWAYS HAS YOUR BACK</span>
+      </div>
+
+      <p>That's rare. Loyal, dependable and always ready to have your friend's back.</p>
+      <p><b class="gold">Hard to find. Impossible to replace.</b> 😎</p>
+      <button class="btn" onclick="next(3)">Okay, there's more →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="card">
+      <div class="eyebrow">One last challenge</div>
+      <div class="emoji">🍺 😎</div>
+      <h2>HEY VASU!</h2>
+      <p>Trying to skip already?</p>
+      <p><b class="gold">Let's see if you can catch this. 😂</b></p>
+
+      <div class="challenge">
+        <button class="btn moving" id="moving">Click here →</button>
+      </div>
+
+      <p class="small-note">It may move for a few seconds... patience,<br>birthday boy.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="card">
+      <div class="eyebrow">The final toast</div>
+      <div class="final-glow">🍻</div>
+      <div class="emoji">🎉 👑</div>
+      <h1>CHEERS TO<br>YOU,<br><span class="gold">LEGEND!</span></h1>
+
+      <p>May God bless you with<br>
+        <span class="gold">happiness, success, good health</span><br>
+        and many more blessings in the<br>years ahead.
+      </p>
+
+      <p>Keep smiling, keep enjoying life<br>
+        and, obviously... keep the boys'<br>
+        group entertained! 😂🍻
+      </p>
+
+      <p><b class="gold">Have an amazing year ahead!</b></p>
+
+      <button class="btn" onclick="playBirthdaySong()">Replay the birthday tune ↻</button>
+      <div class="signature">Vasu Bhai Jee Birthday • Made with friendship</div>
+    </div>
+  </section>
+</div>
+
+<script>
+let current=1;
+const dots=document.querySelectorAll('.dot');
+let audioCtx=null;
+
+function next(n){
+  document.getElementById('s'+current).classList.remove('active');
+  current=n;
+  document.getElementById('s'+current).classList.add('active');
+  dots.forEach((d,i)=>d.classList.toggle('active',i===current-1));
+  if(n===3) startChallenge();
+}
+
+function startChallenge(){
+  const btn=document.getElementById('moving');
+  const arena=btn.parentElement;
+  let done=false;
+  const started=Date.now();
+
+  function move(){
+    if(done)return;
+    const maxX=Math.max(1,arena.clientWidth-btn.offsetWidth-30);
+    const maxY=Math.max(1,arena.clientHeight-btn.offsetHeight-50);
+    btn.style.left=(15+Math.random()*maxX)+'px';
+    btn.style.top=(25+Math.random()*maxY)+'px';
+    btn.style.transform='none';
+  }
+
+  btn.onmouseenter=move;
+  btn.ontouchstart=e=>{e.preventDefault();move()};
+  btn.onclick=e=>{e.preventDefault();move()};
+
+  const timer=setInterval(()=>{
+    if(Date.now()-started>6500){
+      clearInterval(timer);done=true;
+      btn.textContent='You got me! 😂';
+      btn.style.left='50%';btn.style.top='50%';
+      btn.style.transform='translate(-50%,-50%)';
+      btn.onclick=()=>next(4);
+    }
+  },100);
+}
+
+function playBirthdaySong(){
+  try{
+    if(audioCtx) audioCtx.close();
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+
+    const notes={
+      G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784
+    };
+    const tune=[
+      ['G4',.35],['G4',.35],['A4',.7],['G4',.7],['C5',.7],['B4',1.1],
+      ['G4',.35],['G4',.35],['A4',.7],['G4',.7],['D5',.7],['C5',1.1],
+      ['G4',.35],['G4',.35],['G5',.7],['E5',.7],['C5',.7],['B4',.7],['A4',1.1],
+      ['F5',.35],['F5',.35],['E5',.7],['C5',.7],['D5',.7],['C5',1.3]
+    ];
+
+    let t=audioCtx.currentTime+.05;
+    tune.forEach(([n,d])=>{
+      const o=audioCtx.createOscillator();
+      const g=audioCtx.createGain();
+      o.type='triangle';
+      o.frequency.value=notes[n];
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.025);
+      g.gain.exponentialRampToValueAtTime(.0001,t+d-.03);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t);o.stop(t+d);
+      t+=d*.82;
+    });
+  }catch(e){}
+}
+</script>
+</body>
+</html>
